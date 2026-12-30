@@ -1,0 +1,102 @@
+/* Change the colors and width here */
+:root {
+  --background: #fffefa;   /* creme */
+  --text: #2a1a2d;         /* very dark purple, for reading */
+  --purple: #741b6b;       /* headings, links, menu hover */
+  --line: #ddd0da;         /* pale purple, for dividers */
+  --highlight: #e8d8e6;    /* light purple behind hovered links and tabs */
+  --column: clamp(22rem, 35vw, 35rem);  /* width of the text and the collage */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  display: flex;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+/* The menu sits just to the right of the text */
+.sidebar {
+  order: 1;
+  flex: 0 0 8rem;
+  align-self: flex-start;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 2.25rem 0 0;
+}
+
+.sidebar a {
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  color: var(--text);
+  text-decoration: none;
+}
+.sidebar a[aria-current="page"] { color: var(--purple); font-weight: 700; }
+
+/* Text column */
+main {
+  flex: 0 1 calc(var(--column) + 4rem);
+  min-width: 0;
+  padding: 2rem 2rem 2rem 2rem;
+}
+main.gallery {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+
+h1, h2 { color: var(--purple); }
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+h2 {
+  margin: 1.1rem 0 0.35rem;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+p, ul { margin: 0 0 0.5rem; }
+ul { padding-left: 1.25rem; }
+li::marker { color: var(--purple); }
+main a { color: var(--purple); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+
+/* Hover: light purple highlight */
+.sidebar a:hover, .sidebar a:focus-visible,
+main p a:hover, main p a:focus-visible,
+main li a:hover, main li a:focus-visible { background: var(--highlight); }
+
+/* The box the photos scroll inside */
+.gallery-box {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;  /* hidden, so the photos line up with the text width */
+}
+
+.collage { display: flex; flex-direction: column; gap: 0.5rem; }
+.collage .row { display: flex; align-items: flex-start; gap: 0.5rem; }
+.collage a { flex: 1 1 0; min-width: 0; padding: 0; }
+.collage .lone-tall a { max-width: 50%; }
+.collage img { display: block; width: 100%; height: auto; }
+.collage a:hover img { opacity: 0.9; }
+
+/* Phones and narrow windows: the menu stays on the right, just slimmer */
+@media (max-width: 600px) {
+  .sidebar { flex-basis: 5rem; padding-top: 1.25rem; }
+  main { flex: 1; padding: 1.25rem 0.75rem 1.25rem 1rem; }
+  h1 { font-size: 1.6rem; }
+}

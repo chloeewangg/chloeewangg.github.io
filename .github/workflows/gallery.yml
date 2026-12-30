@@ -1,0 +1,38 @@
+# Refreshes photos.json whenever photos are added or removed on GitHub.
+name: Update gallery
+
+on:
+  push:
+    branches: [main]
+    paths: ["photos/**", "update_gallery.py", ".github/workflows/gallery.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: gallery
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0  # full history, to know when each photo was added
+      - run: pip install pillow
+      - run: python3 update_gallery.py
+      - name: Save and republish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A photos.json thumbs
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update gallery"
+          git push
+          # Pushes made by a workflow don't rebuild the site on their own.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
